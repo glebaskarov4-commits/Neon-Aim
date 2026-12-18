@@ -1,0 +1,26 @@
+# Render Blueprint для NEON AI.
+# Render -> New -> Blueprint -> выберите репозиторий. Значения с sync: false
+# Render попросит ввести вручную при создании сервиса.
+services:
+  - type: web
+    name: neon-ai
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ACCESS_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_MODEL
+        value: gpt-4.1-mini
